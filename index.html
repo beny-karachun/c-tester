@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PMCDL7KS');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY964V3T3M"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-SY964V3T3M');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Code Tester</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="lang.js"></script>
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMCDL7KS"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <div class="c-lang-badge me-2">C</div>
+                <div>
+                    <span data-i18n="nav.title">C Code Tester - Beny Karachun</span>
+                    <div class="text-white-50" style="font-size: 0.7rem; letter-spacing: 0.3px;" data-i18n="nav.course">
+                        02340117 - מבוא למחשב שפת C · Technion</div>
+                </div>
+            </a>
+            <div class="ms-auto d-flex align-items-center text-white-50">
+                <button
+                    class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center me-2 shadow-none border-0 fs-5"
+                    id="theme-toggle" title="Toggle Dark/Light Mode">
+                    <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+                </button>
+                <button
+                    class="btn btn-outline-light btn-sm d-flex align-items-center justify-content-center me-3 shadow-none border-0 fw-bold"
+                    id="lang-toggle" onclick="toggleLanguage()" title="עברית"
+                    style="font-size: 0.85rem; min-width: 32px;">עב</button>
+                <div class="d-none d-md-flex align-items-center gap-3 opacity-75">
+                    <a href="https://wa.me/972546123730?text=Hi%20Beny!%20I%27m%20interested%20in%20Python%20tutoring"
+                        target="_blank"
+                        class="badge bg-success bg-opacity-75 text-white text-decoration-none d-flex align-items-center px-3 py-2 me-2"
+                        title="Contact me for tutoring!" style="font-size: 0.78rem; border-radius: 20px;">
+                        <span class="d-inline-block rounded-circle bg-white me-2"
+                            style="width: 7px; height: 7px; animation: pulse-dot 2s infinite;"></span>
+                        <i class="bi bi-mortarboard-fill me-1"></i> <span data-i18n="nav.tutoring">Available for
+                            Tutoring</span>
+                    </a>
+                    <a href="https://github.com/beny-karachun" target="_blank" class="text-white text-decoration-none"
+                        title="GitHub">
+                        <i class="bi bi-github fs-5 transition-transform hover-scale"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/beny-karachun-5a5188369" target="_blank"
+                        class="text-white text-decoration-none" title="LinkedIn">
+                        <i class="bi bi-linkedin fs-5 transition-transform hover-scale"></i>
+                    </a>
+                    <a href="https://wa.me/972546123730" target="_blank"
+                        class="text-white text-decoration-none d-flex align-items-center transition-transform hover-scale"
+                        title="WhatsApp">
+                        <i class="bi bi-whatsapp fs-5 me-2"></i>
+                        <span style="font-size: 0.9rem; letter-spacing: 0.5px;">054-6123-730</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container pb-5">
+        <!-- Tutorial / How To Use -->
+        <div class="card shadow-sm border-0 rounded-3 mb-4 overflow-hidden" id="tutorial-card">
+            <div class="card-header bg-primary text-white d-flex align-items-center justify-content-between py-3 px-4"
+                style="cursor: pointer;" data-bs-toggle="collapse" data-bs-target="#tutorial-body" aria-expanded="true">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-book-half fs-4 me-3"></i>
+                    <h5 class="mb-0 fw-bold" data-i18n="tutorial.title">How to Use This Tool</h5>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="tutorial-arrow-hint d-none d-sm-inline-block">👉</span>
+                    <button class="btn btn-sm btn-warning fw-bold rounded-pill px-3 py-1 d-flex align-items-center shadow-sm" 
+                        data-bs-toggle="modal" data-bs-target="#video-tutorial-modal" 
+                        onclick="event.stopPropagation()" title="Watch Video Tutorial"
+                        style="font-size: 0.85rem; letter-spacing: 0.3px;">
+                        <i class="bi bi-play-circle-fill me-1"></i> <span data-i18n="tutorial.video.btn">Tutorial Video</span>
+                    </button>
+                    <i class="bi bi-chevron-down text-white-50 fs-5 tutorial-chevron"></i>
+                </div>
+            </div>
+            <div class="collapse show" id="tutorial-body">
+                <div class="card-body px-4 py-4">
+                    <div class="row g-4">
+
+                        <!-- Step 1 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0 shadow-sm"
+                                    style="width: 36px; height: 36px; font-weight: 700;">1</div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" data-i18n="tutorial.step1.title">Organize by Homework</h6>
+                                    <p class="mb-0 small text-muted" data-i18n="tutorial.step1.desc" data-i18n-html>
+                                        Use the <strong>HW tabs</strong> at the top to manage different assignments.
+                                        Click <code>+</code> to add more.
+                                        Each HW tab has <strong>Question subtabs</strong> (Q1, Q2, ...) for individual
+                                        questions.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0 shadow-sm"
+                                    style="width: 36px; height: 36px; font-weight: 700;">2</div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" data-i18n="tutorial.step2.title">Upload Your Code</h6>
+                                    <p class="mb-0 small text-muted" data-i18n="tutorial.step2.desc" data-i18n-html>
+                                        Drag & drop your <code>.c</code> file into the upload area,
+                                        or click to browse. One C file per question.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0 shadow-sm"
+                                    style="width: 36px; height: 36px; font-weight: 700;">3</div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" data-i18n="tutorial.step3.title">Add Test Cases</h6>
+                                    <p class="mb-0 small text-muted" data-i18n="tutorial.step3.desc" data-i18n-html>
+                                        Each test case needs an <strong>input</strong> and <strong>expected
+                                            output</strong> <code>.txt</code> file.
+                                        Drop them into the matching slots.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0 shadow-sm"
+                                    style="width: 36px; height: 36px; font-weight: 700;">4</div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" data-i18n="tutorial.step4.title">Run & Compare</h6>
+                                    <p class="mb-0 small text-muted" data-i18n="tutorial.step4.desc" data-i18n-html>
+                                        Hit <strong>Execute</strong> to run your code against all test cases.
+                                        You'll see a <span class="text-success fw-bold">✓ Pass</span> or
+                                        a <span class="text-danger fw-bold">✗ Diff</span> for each.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bulk Upload -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0 shadow-sm"
+                                    style="width: 36px; height: 36px; font-weight: 700;">
+                                    <i class="bi bi-folder-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" data-i18n="tutorial.bulk.title">Bulk Upload</h6>
+                                    <p class="mb-1 small text-muted" data-i18n="tutorial.bulk.desc" data-i18n-html>
+                                        Drop an entire <strong>folder</strong> or <strong>.zip</strong> file anywhere on
+                                        the page!
+                                        Files are auto-sorted into the right slots based on their name. Tabs & subtabs
+                                        are created automatically.
+                                    </p>
+                                    <a class="small fw-semibold text-primary"
+                                        style="cursor: pointer; text-decoration: none;" data-bs-toggle="modal"
+                                        data-bs-target="#orama-explainer-modal">
+                                        <span data-i18n="tutorial.bulk.link">🧬 Wanna know how? It's not what you
+                                            think!</span> <i class="bi bi-arrow-up-right-square ms-1"
+                                            style="font-size: 0.7rem;"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy -->
+                        <div class="col-md-6 col-lg-4">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0 shadow-sm"
+                                    style="width: 36px; height: 36px; font-weight: 700;">
+                                    <i class="bi bi-shield-lock-fill"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1" data-i18n="tutorial.privacy.title">100% Private</h6>
+                                    <p class="mb-0 small text-muted" data-i18n="tutorial.privacy.desc" data-i18n-html>
+                                        Everything runs <strong>locally in your browser</strong> via JSCPP
+                                        (a client-side C interpreter).
+                                        No data is sent to any server. Your code never leaves your machine.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nav Tabs Container -->
+        <ul class="nav nav-tabs custom-tabs mb-4 px-3 d-flex align-items-center" id="hw-tabs" role="tablist">
+            <!-- Tabs generated dynamically by JS -->
+            <li class="nav-item ms-2" role="presentation" id="add-tab-container">
+                <button
+                    class="btn btn-sm btn-outline-primary rounded-circle d-flex align-items-center justify-content-center"
+                    id="add-tab-btn" title="Add New Homework Tab" style="width: 32px; height: 32px;">
+                    <i class="bi bi-plus-lg"></i>
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="tab-content-container">
+            <!-- Tab panes generated dynamically by JS -->
+        </div>
+    </div>
+
+    <!-- Video Tutorial Modal -->
+    <div class="modal fade" id="video-tutorial-modal" tabindex="-1" aria-labelledby="videoTutorialLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden; background: #000;">
+                <div class="modal-header border-0 py-2 px-4" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);">
+                    <h5 class="modal-title text-white fw-bold d-flex align-items-center" id="videoTutorialLabel">
+                        <i class="bi bi-play-circle-fill me-2 fs-4"></i>
+                        <span data-i18n="tutorial.video.title">Video Tutorial</span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <video id="tutorial-video" class="w-100" style="display: block; max-height: 80vh;" controls>
+                        <source src="tutorial.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals container -->
+    <div id="modals-container"></div>
+
+    <!-- Orama Explainer Modal -->
+    <div class="modal fade" id="orama-explainer-modal" tabindex="-1" aria-labelledby="oramaExplainerLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+                <div class="modal-header bg-primary text-white border-0 py-3 px-4">
+                    <h5 class="modal-title fw-bold" id="oramaExplainerLabel">
+                        <i class="bi bi-stars me-2"></i>How Does Bulk Upload Work?
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 py-4">
+                    <!-- Intro -->
+                    <div class="d-flex align-items-center mb-3 p-3 rounded-3"
+                        style="background: linear-gradient(135deg, #eff6ff, #f0fdf4);">
+                        <div class="d-flex align-items-center justify-content-center me-3 rounded"
+                            style="width: 36px; height: 36px; background: linear-gradient(135deg, #3b82f6, #10b981); flex-shrink: 0;">
+                            <i class="bi bi-search-heart-fill text-white" style="font-size: 1.1rem;"></i>
+                        </div>
+                        <div>
+                            <strong style="font-size: 1rem;">Powered by <a href="https://orama.com" target="_blank"
+                                    class="text-decoration-none">Orama</a></strong>
+                            <div class="text-muted small">A full-text & vector search engine — running 100% in your
+                                browser. No backend. No server. Your files never leave your machine.</div>
+                        </div>
+                    </div>
+
+                    <!-- Not regex -->
+                    <p class="mb-3">
+                        This isn't a simple pattern matcher (regex). Orama is a <strong>hybrid search engine</strong>
+                        that combines
+                        <strong>full-text search</strong> with <strong>vector-based semantic understanding</strong> —
+                        the same tech behind modern search engines.
+                    </p>
+
+                    <!-- How it works -->
+                    <h6 class="fw-bold text-primary mb-2"><i class="bi bi-gear-fill me-1"></i> How It Works</h6>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                <div class="fw-bold text-primary mb-1"><i class="bi bi-database-fill me-1"></i> 1. Index
+                                </div>
+                                <small class="text-muted">Every dropped file is inserted into an <strong>Orama search
+                                        database</strong> right in your browser. Filenames become searchable
+                                    documents.</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                <div class="fw-bold text-success mb-1"><i class="bi bi-search me-1"></i> 2. Search</div>
+                                <small class="text-muted">Orama uses <strong>BM25 ranking</strong> to find the best
+                                    match for each test slot — scoring relevance, not just checking exact
+                                    letters.</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 rounded-3 h-100" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                <div class="fw-bold text-warning mb-1"><i class="bi bi-bullseye me-1"></i> 3. Place
+                                </div>
+                                <small class="text-muted">The highest-scoring matches are routed to the correct
+                                    <strong>HW tab → Q subtab → test case</strong>. Missing tabs are created on the
+                                    fly.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Why it's smart -->
+                    <h6 class="fw-bold text-primary mb-2"><i class="bi bi-lightbulb-fill me-1"></i> Why It's Smarter
+                        Than Regex</h6>
+                    <p class="small text-muted mb-2">
+                        Regex only sees <em>letters</em>. Orama understands <em>meaning</em>. Even if your files aren't
+                        named exactly <code>hw1q1in1</code>,
+                        Orama's tokenizer and scoring engine will still figure out where they belong.
+                    </p>
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm table-bordered text-center small mb-0" style="font-size: 0.82rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 25%;">Approach</th>
+                                    <th>How it sees <code>hw1q2out3</code></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold text-secondary">Regex</td>
+                                    <td class="text-start">It's the letters <code>h, w, 1, q, 2, o, u, t, 3</code>.
+                                        Exact match required — change one letter and it fails.</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-primary">Orama (Text)</td>
+                                    <td class="text-start">It's a searchable document containing tokens:
+                                        <code>hw1q2out3</code>. Stemming & BM25 ranking find the best match even with
+                                        variations.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold text-success">Orama (Vector)</td>
+                                    <td class="text-start">It's a point in meaning-space that's <em>closest</em> to
+                                        "homework 1, question 2, output, test 3" — no exact naming required.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Naming convention -->
+                    <h6 class="fw-bold text-primary mb-2"><i class="bi bi-tag-fill me-1"></i> Recommended Naming</h6>
+                    <div class="p-2 rounded mb-2" style="background: #f1f5f9; font-size: 0.85rem;">
+                        <code>hw<span class="text-primary fw-bold">X</span>q<span class="text-primary fw-bold">Y</span><span class="text-success fw-bold">in</span><span class="text-warning fw-bold">Z</span></code>
+                        &nbsp;or&nbsp;
+                        <code>hw<span class="text-primary fw-bold">X</span>q<span class="text-primary fw-bold">Y</span><span class="text-danger fw-bold">out</span><span class="text-warning fw-bold">Z</span></code>
+                        &nbsp;—&nbsp;
+                        <code class="text-primary">X</code>=homework,
+                        <code class="text-primary">Y</code>=question,
+                        <code class="text-success">in</code>/<code class="text-danger">out</code>=type,
+                        <code class="text-warning">Z</code>=test case
+                    </div>
+                    <p class="small text-muted mb-0">
+                        <em>Example:</em> <code>hw1q2out3.txt</code> → Orama scores it <strong>0.96</strong> and routes
+                        it to
+                        <strong>HW1 · Q2 · Expected Output · Test 3</strong>. ✨
+                    </p>
+                </div>
+                <div class="modal-footer border-0 bg-light py-2 px-4">
+                    <small class="text-muted me-auto"><i class="bi bi-shield-lock-fill text-success me-1"></i> 100%
+                        client-side — no data leaves your browser</small>
+                    <button type="button" class="btn btn-primary btn-sm px-3" data-bs-dismiss="modal">Got it!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Disclaimer -->
+    <footer class="text-center py-3 mt-4" style="font-size: 0.75rem; opacity: 0.5;">
+        <p class="mb-0" data-i18n="footer.disclaimer">This website is an independent student project and is not
+            affiliated with, endorsed by, or associated with the Technion – Israel Institute of Technology.</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Pause video when tutorial modal is closed
+        document.getElementById('video-tutorial-modal').addEventListener('hidden.bs.modal', () => {
+            document.getElementById('tutorial-video').pause();
+        });
+    </script>
+</body>
+
+</html>
