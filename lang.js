@@ -4,7 +4,7 @@ const TRANSLATIONS = {
     en: {
         // Navbar
         'nav.title': 'C Code Tester - Beny Karachun',
-        'nav.course': '02340117 - מבוא למחשב שפת C · Technion',
+        'nav.course': '234112 - מבוא למחשב שפת C · Technion',
         'nav.tutoring': 'Available for Tutoring',
 
         // Tutorial
@@ -45,7 +45,7 @@ const TRANSLATIONS = {
     he: {
         // Navbar
         'nav.title': 'בודק קוד C - בני קרצ׳ון',
-        'nav.course': '02340117 - מבוא למחשב שפת C · הטכניון',
+        'nav.course': '234112 - מבוא למחשב שפת C · הטכניון',
         'nav.tutoring': 'זמין לשיעורים פרטיים',
 
         // Tutorial
